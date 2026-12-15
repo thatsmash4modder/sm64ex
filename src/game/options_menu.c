@@ -140,6 +140,12 @@ static const u8 *vsyncChoices[] = {
     optsVideoStr[6],
 };
 
+static const u8 *archipelagoOptions[][16] = {
+    { "Default" },
+    { "Force On" },
+    { "Force Off" },
+}
+
 enum OptType {
     OPT_INVALID = 0,
     OPT_TOGGLE,
@@ -272,6 +278,8 @@ static struct Option optsAudio[] = {
     DEF_OPT_SCROLL( optsAudioStr[3], &configEnvVolume, 0, MAX_VOLUME, 1),
 };
 
+unsigned int testVariable = 0;
+
 static struct Option optsCheats[] = {
     DEF_OPT_TOGGLE( optsCheatsStr[0], &Cheats.EnableCheats ),
     DEF_OPT_TOGGLE( optsCheatsStr[1], &Cheats.MoonJump ),
@@ -282,6 +290,7 @@ static struct Option optsCheats[] = {
     DEF_OPT_TOGGLE( optsCheatsStr[6], &Cheats.ExitAnywhere ),
     DEF_OPT_TOGGLE( optsCheatsStr[7], &Cheats.HugeMario ),
     DEF_OPT_TOGGLE( optsCheatsStr[8], &Cheats.TinyMario ),
+    DEF_OPT_CHOICE( "Test Option", &testVariable, archipelagoOptions ),
 
 };
 
