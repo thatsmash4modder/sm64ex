@@ -43,6 +43,9 @@ static s32 l_counter = 0;
 static const u8 toggleStr[][16] = {
     { TEXT_OPT_DISABLED },
     { TEXT_OPT_ENABLED },
+    { TEXT_ARCHI_DEFAULT },
+    { TEXT_ARCHI_ON },
+    { TEXT_ARCHI_OFF },
 };
 
 static const u8 optSmallStr[][32] = {
@@ -144,10 +147,10 @@ static const u8 *vsyncChoices[] = {
     optsVideoStr[6],
 };
 
-static const u8 archipelagoOptions[][16] = {
-    { TEXT_ARCHI_DEFAULT },
-    { TEXT_ARCHI_ON },
-    { TEXT_ARCHI_OFF },
+static const u8 *archipelagoOptions[] = {
+    toggleStr[2],
+    toggleStr[3],
+    toggleStr[4],
 }
 
 enum OptType {
