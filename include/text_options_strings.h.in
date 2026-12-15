@@ -11,6 +11,7 @@
 #define TEXT_OPT_VIDEO     _("DISPLAY")
 #define TEXT_OPT_AUDIO     _("SOUND")
 #define TEXT_OPT_CHEATS    _("CHEATS")
+#define TEXT_OPT_ARCHI    _("ARCHIPELAGO OPTIONS")
 
 // Markers
 
@@ -90,7 +91,16 @@
 #define TEXT_OPT_CHEAT8    _("HUGE MARIO")
 #define TEXT_OPT_CHEAT9    _("TINY MARIO")
 
-#define TEXT_OPT_ARCHI1    _("TEST OPTION")
+#define TEXT_OPT_ARCHI_TJ  _("TRIPLE JUMP")
+#define TEXT_OPT_ARCHI_LJ  _("LONG JUMP")
+#define TEXT_OPT_ARCHI_BF  _("BACKFLIP")
+#define TEXT_OPT_ARCHI_SF  _("SIDE FLIP")
+#define TEXT_OPT_ARCHI_WK  _("WALL KICK")
+#define TEXT_OPT_ARCHI_DV  _("DIVE")
+#define TEXT_OPT_ARCHI_GP  _("GROUND POUND")
+#define TEXT_OPT_ARCHI_KK  _("KICK")
+#define TEXT_OPT_ARCHI_CB  _("CLIMB")
+#define TEXT_OPT_ARCHI_LG  _("LEDGE GRAB")
 
 
 #else // VERSION
@@ -160,7 +170,16 @@
 #define TEXT_OPT_CHEAT8    _("Huge Mario")
 #define TEXT_OPT_CHEAT9    _("Tiny Mario")
 
-#define TEXT_OPT_ARCHI1    _("Test option")
+#define TEXT_OPT_ARCHI_TJ  _("Triple Jump")
+#define TEXT_OPT_ARCHI_LJ  _("Long Jump")
+#define TEXT_OPT_ARCHI_BF  _("Backflip")
+#define TEXT_OPT_ARCHI_SF  _("Side Flip")
+#define TEXT_OPT_ARCHI_WK  _("Wall Kick")
+#define TEXT_OPT_ARCHI_DV  _("Dive")
+#define TEXT_OPT_ARCHI_GP  _("Ground Pound")
+#define TEXT_OPT_ARCHI_KK  _("Kick")
+#define TEXT_OPT_ARCHI_CB  _("Climb")
+#define TEXT_OPT_ARCHI_LG  _("Ledge Grab")
 
 
 #endif // VERSION

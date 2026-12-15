@@ -70,6 +70,21 @@ extern "C" {
 
 #define SM64AP_NUM_ABILITIES 11
 
+struct OptionsList {
+    bool         TripleJump;
+    bool         LongJump;
+    bool         Backflip;
+    bool         Sideflip;
+    bool         Wallkick;
+    bool         Dive;
+    bool         GroundPound;
+    bool         Kick;
+    bool         Climb;
+    bool         LedgeGrab;
+};
+
+extern struct OptionsList ArchiOptions;
+
 //Init
 AP_EXTERN_C void SM64AP_InitMW(const char*, const char*, const char*);
 AP_EXTERN_C void SM64AP_InitSP(const char*);

@@ -1,6 +1,7 @@
 #ifdef EXT_OPTIONS_MENU
 
 #include "sm64.h"
+#include "sm64ap.h"
 #include "text_strings.h"
 #include "engine/math_util.h"
 #include "audio/external.h"
@@ -63,6 +64,7 @@ static const u8 menuStr[][32] = {
     { TEXT_OPT_AUDIO },
     { TEXT_EXIT_GAME },
     { TEXT_OPT_CHEATS },
+    { TEXT_OPT_ARCHI },
 };
 
 static const u8 optsCameraStr[][32] = {
@@ -111,7 +113,16 @@ static const u8 optsCheatsStr[][64] = {
 };
 
 static const u8 optsArchipelagoOptionsStr[][64] = {
-    { TEXT_OPT_ARCHI1 },
+    { TEXT_OPT_ARCHI_TJ },
+    { TEXT_OPT_ARCHI_LJ },
+    { TEXT_OPT_ARCHI_BF },
+    { TEXT_OPT_ARCHI_SF },
+    { TEXT_OPT_ARCHI_WK },
+    { TEXT_OPT_ARCHI_DV },
+    { TEXT_OPT_ARCHI_GP },
+    { TEXT_OPT_ARCHI_KK },
+    { TEXT_OPT_ARCHI_CB },
+    { TEXT_OPT_ARCHI_LG },
 };
 
 static const u8 bindStr[][32] = {
@@ -297,9 +308,20 @@ static struct Option optsCheats[] = {
     DEF_OPT_TOGGLE( optsCheatsStr[6], &Cheats.ExitAnywhere ),
     DEF_OPT_TOGGLE( optsCheatsStr[7], &Cheats.HugeMario ),
     DEF_OPT_TOGGLE( optsCheatsStr[8], &Cheats.TinyMario ),
-    DEF_OPT_CHOICE( optsArchipelagoOptionsStr[0], &testVariable, archipelagoOptions ),
-
 };
+
+static struct Option optsArchipelago[] = {
+    DEF_OPT_CHOICE( optsArchipelagoOptionsStr[0], &ArchiOptions.TripleJump, archipelagoOptions ),
+    DEF_OPT_CHOICE( optsArchipelagoOptionsStr[1], &ArchiOptions.LongJump, archipelagoOptions ),
+    DEF_OPT_CHOICE( optsArchipelagoOptionsStr[2], &ArchiOptions.Backflip, archipelagoOptions ),
+    DEF_OPT_CHOICE( optsArchipelagoOptionsStr[3], &ArchiOptions.Sideflip, archipelagoOptions ),
+    DEF_OPT_CHOICE( optsArchipelagoOptionsStr[4], &ArchiOptions.Wallkick, archipelagoOptions ),
+    DEF_OPT_CHOICE( optsArchipelagoOptionsStr[5], &ArchiOptions.Dive, archipelagoOptions ),
+    DEF_OPT_CHOICE( optsArchipelagoOptionsStr[6], &ArchiOptions.GroundPound, archipelagoOptions ),
+    DEF_OPT_CHOICE( optsArchipelagoOptionsStr[7], &ArchiOptions.Kick, archipelagoOptions ),
+    DEF_OPT_CHOICE( optsArchipelagoOptionsStr[8], &ArchiOptions.Climb, archipelagoOptions ),
+    DEF_OPT_CHOICE( optsArchipelagoOptionsStr[9], &ArchiOptions.LedgeGrab, archipelagoOptions ),
+}
 
 /* submenu definitions */
 
@@ -309,7 +331,7 @@ static struct SubMenu menuCamera   = DEF_SUBMENU( menuStr[1], optsCamera );
 static struct SubMenu menuControls = DEF_SUBMENU( menuStr[2], optsControls );
 static struct SubMenu menuVideo    = DEF_SUBMENU( menuStr[3], optsVideo );
 static struct SubMenu menuAudio    = DEF_SUBMENU( menuStr[4], optsAudio );
-static struct SubMenu menuCheats   = DEF_SUBMENU( menuStr[6], optsCheats );
+static struct SubMenu menuArchipelago   = DEF_SUBMENU( menuStr[7], optsArchipelago );
 
 /* main options menu definition */
 
@@ -322,7 +344,7 @@ static struct Option optsMain[] = {
     DEF_OPT_SUBMENU( menuStr[4], &menuAudio ),
     DEF_OPT_BUTTON ( menuStr[5], optmenu_act_exit ),
     // NOTE: always keep cheats the last option here because of the half-assed way I toggle them
-    DEF_OPT_SUBMENU( menuStr[6], &menuCheats )
+    DEF_OPT_SUBMENU( menuStr[6], &menuArchipelago )
 };
 
 static struct SubMenu menuMain = DEF_SUBMENU( menuStr[0], optsMain );

@@ -22,6 +22,8 @@ extern "C" {
 // Set to false on some branch for compat with patches
 static constexpr bool SM64AP_SUPPORT_MOVE_RANDO = true;
 
+struct OptionsList ArchiOptions;
+
 int starsCollected = 0;
 bool sm64_locations[SM64AP_NUM_LOCS];
 bool sm64_have_key1 = false;
@@ -631,49 +633,61 @@ void SM64AP_DeathLinkSend() {
     }
 }
 
+bool SM64AP_CheckOptionsForce(int option, bool original) {
+    if (option == 1) {
+        return true;
+    }
+
+    if (option == 2) {
+        return false;
+    }
+
+    return original;
+}
+
 bool SM64AP_CanDoubleJump() {
-    return sm64_have_abilities[SM64AP_ID_DOUBLEJUMP - SM64AP_ABILITY_OFFSET]
-           || sm64_have_abilities[SM64AP_ID_TRIPLEJUMP - SM64AP_ABILITY_OFFSET];
+    return SM64AP_CheckOptionsForce(ArchiOptions.TripleJump, sm64_have_abilities[SM64AP_ID_DOUBLEJUMP - SM64AP_ABILITY_OFFSET]
+           || sm64_have_abilities[SM64AP_ID_TRIPLEJUMP - SM64AP_ABILITY_OFFSET]);
 }
 
 bool SM64AP_CanTripleJump() {
-    return sm64_have_abilities[SM64AP_ID_TRIPLEJUMP - SM64AP_ABILITY_OFFSET];
+    return SM64AP_CheckOptionsForce(ArchiOptions.TripleJump, sm64_have_abilities[SM64AP_ID_TRIPLEJUMP - SM64AP_ABILITY_OFFSET]);
 }
 
 bool SM64AP_CanLongJump() {
-    return sm64_have_abilities[SM64AP_ID_LONGJUMP - SM64AP_ABILITY_OFFSET];
+    return SM64AP_CheckOptionsForce(ArchiOptions.LongJump, sm64_have_abilities[SM64AP_ID_LONGJUMP - SM64AP_ABILITY_OFFSET]);
 }
 
 bool SM64AP_CanBackflip() {
-    return sm64_have_abilities[SM64AP_ID_BACKFLIP - SM64AP_ABILITY_OFFSET];
+    return SM64AP_CheckOptionsForce(ArchiOptions.Backflip, sm64_have_abilities[SM64AP_ID_BACKFLIP - SM64AP_ABILITY_OFFSET]);
 }
 
 bool SM64AP_CanSideFlip() {
-    return sm64_have_abilities[SM64AP_ID_SIDEFLIP - SM64AP_ABILITY_OFFSET];
+    return SM64AP_CheckOptionsForce(ArchiOptions.Sideflip, sm64_have_abilities[SM64AP_ID_SIDEFLIP - SM64AP_ABILITY_OFFSET]);
 }
 
 bool SM64AP_CanWallKick() {
-    return sm64_have_abilities[SM64AP_ID_WALLKICK - SM64AP_ABILITY_OFFSET];
+    return SM64AP_CheckOptionsForce(ArchiOptions.Wallkick, sm64_have_abilities[SM64AP_ID_WALLKICK - SM64AP_ABILITY_OFFSET]);
 }
 
 bool SM64AP_CanDive() {
-    return sm64_have_abilities[SM64AP_ID_DIVE - SM64AP_ABILITY_OFFSET];
+    return SM64AP_CheckOptionsForce(ArchiOptions.Dive, sm64_have_abilities[SM64AP_ID_DIVE - SM64AP_ABILITY_OFFSET]);
 }
 
 bool SM64AP_CanGroundPound() {
-    return sm64_have_abilities[SM64AP_ID_GROUNDPOUND - SM64AP_ABILITY_OFFSET];
+    return SM64AP_CheckOptionsForce(ArchiOptions.GroundPound, sm64_have_abilities[SM64AP_ID_GROUNDPOUND - SM64AP_ABILITY_OFFSET]);
 }
 
 bool SM64AP_CanKick() {
-    return sm64_have_abilities[SM64AP_ID_KICK - SM64AP_ABILITY_OFFSET];
+    return SM64AP_CheckOptionsForce(ArchiOptions.Kick, sm64_have_abilities[SM64AP_ID_KICK - SM64AP_ABILITY_OFFSET]);
 }
 
 bool SM64AP_CanClimb() {
-    return sm64_have_abilities[SM64AP_ID_CLIMB - SM64AP_ABILITY_OFFSET];
+    return SM64AP_CheckOptionsForce(ArchiOptions.Climb, sm64_have_abilities[SM64AP_ID_CLIMB - SM64AP_ABILITY_OFFSET]);
 }
 
 bool SM64AP_CanLedgeGrab() {
-    return sm64_have_abilities[SM64AP_ID_LEDGEGRAB - SM64AP_ABILITY_OFFSET];
+    return SM64AP_CheckOptionsForce(ArchiOptions.LedgeGrab, sm64_have_abilities[SM64AP_ID_LEDGEGRAB - SM64AP_ABILITY_OFFSET]);
 }
 
 
