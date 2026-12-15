@@ -1001,11 +1001,11 @@ u32 set_mario_action(struct MarioState *m, u32 action, u32 actionArg) {
     }
 
     if (action == ACT_JUMP && !SM64AP_CanJump()) {
-        return FALSE;
+        return TRUE;
     }
 
     if (action == ACT_PUNCHING && !SM64AP_CanPunch()) {
-        return FALSE;
+        return TRUE;
     }
 
     switch (action & ACT_GROUP_MASK) {
