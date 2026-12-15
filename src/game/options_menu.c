@@ -144,7 +144,7 @@ static const u8 *vsyncChoices[] = {
     optsVideoStr[6],
 };
 
-static const u8 *archipelagoOptions[][16] = {
+static const u8 archipelagoOptions[][16] = {
     { TEXT_ARCHI_DEFAULT },
     { TEXT_ARCHI_ON },
     { TEXT_ARCHI_OFF },
