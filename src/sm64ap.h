@@ -128,6 +128,8 @@ AP_EXTERN_C bool SM64AP_CanGroundPound();
 AP_EXTERN_C bool SM64AP_CanKick();
 AP_EXTERN_C bool SM64AP_CanClimb();
 AP_EXTERN_C bool SM64AP_CanLedgeGrab();
+AP_EXTERN_C bool SM64AP_CanPunch();
+AP_EXTERN_C bool SM64AP_CanGrab();
 
 // Send Item
 AP_EXTERN_C void SM64AP_SendByBoxID(int);

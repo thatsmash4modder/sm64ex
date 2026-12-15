@@ -669,8 +669,16 @@ bool SM64AP_CanTripleJump() {
     if (ArchiOptions.ProgJump == 1) {
         return false;
     }
-    
+
     return ArchiOptions.ProgJump >= 4 | sm64_prog_jump_count >= 3;
+}
+
+bool SM64AP_CanPunch() {
+    return SM64AP_CheckOptionsForce(ArchiOptions.Punch, sm64_have_abilities[SM64AP_ID_PUNCH - SM64AP_ABILITY_OFFSET]);
+}
+
+bool SM64AP_CanGrab() {
+    return SM64AP_CheckOptionsForce(ArchiOptions.Grab, sm64_have_abilities[SM64AP_ID_GRAB - SM64AP_ABILITY_OFFSET]);
 }
 
 bool SM64AP_CanLongJump() {

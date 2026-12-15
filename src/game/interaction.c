@@ -390,6 +390,10 @@ void mario_retrieve_cap(void) {
 u32 able_to_grab_object(struct MarioState *m, UNUSED struct Object *o) {
     u32 action = m->action;
 
+    if (!SM64AP_CanGrab()) {
+        return false;
+    }
+
     if (action == ACT_DIVE_SLIDE || action == ACT_DIVE) {
         if (!(o->oInteractionSubtype & INT_SUBTYPE_GRABS_MARIO)) {
             return TRUE;
