@@ -71,16 +71,16 @@ extern "C" {
 #define SM64AP_NUM_ABILITIES 11
 
 struct OptionsList {
-    bool         TripleJump;
-    bool         LongJump;
-    bool         Backflip;
-    bool         Sideflip;
-    bool         Wallkick;
-    bool         Dive;
-    bool         GroundPound;
-    bool         Kick;
-    bool         Climb;
-    bool         LedgeGrab;
+    u32         TripleJump;
+    u32         LongJump;
+    u32         Backflip;
+    u32         Sideflip;
+    u32         Wallkick;
+    u32         Dive;
+    u32         GroundPound;
+    u32         Kick;
+    u32         Climb;
+    u32         LedgeGrab;
 };
 
 extern struct OptionsList ArchiOptions;
