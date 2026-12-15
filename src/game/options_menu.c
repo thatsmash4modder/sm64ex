@@ -321,7 +321,7 @@ static struct Option optsArchipelago[] = {
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[7], &ArchiOptions.Kick, archipelagoOptions ),
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[8], &ArchiOptions.Climb, archipelagoOptions ),
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[9], &ArchiOptions.LedgeGrab, archipelagoOptions ),
-}
+};
 
 /* submenu definitions */
 
