@@ -62,6 +62,9 @@
 #define TEXT_ARCHI_DEFAULT _("DEFAULT")
 #define TEXT_ARCHI_ON      _("FORCE ON")
 #define TEXT_ARCHI_OFF     _("FORCE OFF")
+#define TEXT_ARCHI_ONE     _("FORCE ONE")
+#define TEXT_ARCHI_TWO     _("FORCE TWO")
+#define TEXT_ARCHI_THREE   _("FORCE THREE")
 
 
 #define TEXT_BIND_A        _("A BUTTON")
@@ -91,7 +94,7 @@
 #define TEXT_OPT_CHEAT8    _("HUGE MARIO")
 #define TEXT_OPT_CHEAT9    _("TINY MARIO")
 
-#define TEXT_OPT_ARCHI_TJ  _("TRIPLE JUMP")
+#define TEXT_OPT_ARCHI_PJ  _("PROGRESSIVE JUMP")
 #define TEXT_OPT_ARCHI_LJ  _("LONG JUMP")
 #define TEXT_OPT_ARCHI_BF  _("BACKFLIP")
 #define TEXT_OPT_ARCHI_SF  _("SIDE FLIP")
@@ -142,6 +145,9 @@
 #define TEXT_ARCHI_DEFAULT _("Default")
 #define TEXT_ARCHI_ON      _("Force on")
 #define TEXT_ARCHI_OFF     _("Force off")
+#define TEXT_ARCHI_ONE     _("Force one")
+#define TEXT_ARCHI_TWO     _("Force two")
+#define TEXT_ARCHI_THREE   _("Force three")
 
 #define TEXT_BIND_A        _("A Button")
 #define TEXT_BIND_B        _("B Button")
@@ -170,7 +176,7 @@
 #define TEXT_OPT_CHEAT8    _("Huge Mario")
 #define TEXT_OPT_CHEAT9    _("Tiny Mario")
 
-#define TEXT_OPT_ARCHI_TJ  _("Triple Jump")
+#define TEXT_OPT_ARCHI_PJ  _("Progressive Jump")
 #define TEXT_OPT_ARCHI_LJ  _("Long Jump")
 #define TEXT_OPT_ARCHI_BF  _("Backflip")
 #define TEXT_OPT_ARCHI_SF  _("Side Flip")

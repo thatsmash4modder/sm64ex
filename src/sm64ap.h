@@ -28,8 +28,8 @@ extern "C" {
 #define SM64AP_ITEMID_1UP (SM64AP_ID_VANISHCAP+1)
 
 #define SM64AP_ABILITY_OFFSET (SM64AP_ITEMID_1UP+1)
-#define SM64AP_ID_DOUBLEJUMP (SM64AP_ABILITY_OFFSET)
-#define SM64AP_ID_TRIPLEJUMP (SM64AP_ABILITY_OFFSET+1)
+#define SM64AP_ID_PUNCH (SM64AP_ABILITY_OFFSET)
+#define SM64AP_ID_GRAB (SM64AP_ABILITY_OFFSET+1)
 #define SM64AP_ID_LONGJUMP (SM64AP_ABILITY_OFFSET+2)
 #define SM64AP_ID_BACKFLIP (SM64AP_ABILITY_OFFSET+3)
 #define SM64AP_ID_SIDEFLIP (SM64AP_ABILITY_OFFSET+4)
@@ -39,6 +39,9 @@ extern "C" {
 #define SM64AP_ID_KICK (SM64AP_ABILITY_OFFSET+8)
 #define SM64AP_ID_CLIMB (SM64AP_ABILITY_OFFSET+9)
 #define SM64AP_ID_LEDGEGRAB (SM64AP_ABILITY_OFFSET+10)
+
+
+#define SM64AP_ID_PROGJUMP (SM64AP_ABILITY_OFFSET+30)
 
 #define SM64AP_ID_CANNONUNLOCK(x) (SM64AP_ID_OFFSET+200+x)
 #define SM64AP_ID_PAINTINGUNLOCK(x) (SM64AP_ID_OFFSET+230+x)
@@ -71,7 +74,7 @@ extern "C" {
 #define SM64AP_NUM_ABILITIES 11
 
 struct OptionsList {
-    u32         TripleJump;
+    u32         ProgJump;
     u32         LongJump;
     u32         Backflip;
     u32         Sideflip;
@@ -81,6 +84,8 @@ struct OptionsList {
     u32         Kick;
     u32         Climb;
     u32         LedgeGrab;
+    u32         Punch;
+    u32         Grab;
 };
 
 extern struct OptionsList ArchiOptions;
@@ -111,6 +116,7 @@ AP_EXTERN_C void SM64AP_DeathLinkClear();
 AP_EXTERN_C void SM64AP_DeathLinkSend();
 
 // Local Moves
+AP_EXTERN_C bool SM64AP_CanJump();
 AP_EXTERN_C bool SM64AP_CanDoubleJump();
 AP_EXTERN_C bool SM64AP_CanTripleJump();
 AP_EXTERN_C bool SM64AP_CanLongJump();

@@ -47,6 +47,9 @@ static const u8 toggleStr[][16] = {
     { TEXT_ARCHI_DEFAULT },
     { TEXT_ARCHI_ON },
     { TEXT_ARCHI_OFF },
+    { TEXT_ARCHI_ONE },
+    { TEXT_ARCHI_TWO },
+    { TEXT_ARCHI_THREE },
 };
 
 static const u8 optSmallStr[][32] = {
@@ -162,6 +165,14 @@ static const u8 *archipelagoOptions[] = {
     toggleStr[2],
     toggleStr[3],
     toggleStr[4],
+};
+
+static const u8 *archipelagoProgOptions[] = {
+    toggleStr[2],
+    toggleStr[4],
+    toggleStr[5],
+    toggleStr[6],
+    toggleStr[7],
 };
 
 enum OptType {
@@ -311,7 +322,7 @@ static struct Option optsCheats[] = {
 };
 
 static struct Option optsArchipelago[] = {
-    DEF_OPT_CHOICE( optsArchipelagoOptionsStr[0], &ArchiOptions.TripleJump, archipelagoOptions ),
+    DEF_OPT_CHOICE( optsArchipelagoOptionsStr[0], &ArchiOptions.ProgJump, archipelagoProgOptions ),
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[1], &ArchiOptions.LongJump, archipelagoOptions ),
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[2], &ArchiOptions.Backflip, archipelagoOptions ),
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[3], &ArchiOptions.Sideflip, archipelagoOptions ),

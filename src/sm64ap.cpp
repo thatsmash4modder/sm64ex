@@ -40,6 +40,7 @@ bool sm64_have_cannon[15];
 bool sm64_have_painting[NUM_PAINTING_LOCKS];
 int sm64_completion_type = 0;
 std::bitset<SM64AP_NUM_ABILITIES> sm64_have_abilities;
+int sm64_prog_jump_count = 0;
 int* sm64_clockaction = nullptr;
 int sm64_key_piece_count = 1;
 int sm64_key_pieces = 0;
@@ -131,6 +132,9 @@ void SM64AP_RecvItem(int64_t idx, bool notify) {
             break;
         case SM64AP_ID_ABILITY(1) ... SM64AP_ID_ABILITY(SM64AP_NUM_ABILITIES-1):
             sm64_have_abilities[idx-SM64AP_ABILITY_OFFSET] = true;
+            break;
+        case SM64AP_ID_PROGJUMP:
+            sm64_prog_jump_count++;
             break;
         case SM64AP_ID_1_HEALTH_PIP ... SM64AP_ID_GUST_TRAP:
             if(!notify) break;
@@ -645,13 +649,28 @@ bool SM64AP_CheckOptionsForce(int option, bool original) {
     return original;
 }
 
+bool SM64AP_CanJump() {
+    if (ArchiOptions.ProgJump == 1) {
+        return false;
+    }
+
+    return ArchiOptions.ProgJump >= 2 | sm64_prog_jump_count >= 1;
+}
+
 bool SM64AP_CanDoubleJump() {
-    return SM64AP_CheckOptionsForce(ArchiOptions.TripleJump, sm64_have_abilities[SM64AP_ID_DOUBLEJUMP - SM64AP_ABILITY_OFFSET]
-           || sm64_have_abilities[SM64AP_ID_TRIPLEJUMP - SM64AP_ABILITY_OFFSET]);
+    if (ArchiOptions.ProgJump == 1) {
+        return false;
+    }
+
+    return ArchiOptions.ProgJump >= 3 | sm64_prog_jump_count >= 2;
 }
 
 bool SM64AP_CanTripleJump() {
-    return SM64AP_CheckOptionsForce(ArchiOptions.TripleJump, sm64_have_abilities[SM64AP_ID_TRIPLEJUMP - SM64AP_ABILITY_OFFSET]);
+    if (ArchiOptions.ProgJump == 1) {
+        return false;
+    }
+    
+    return ArchiOptions.ProgJump >= 4 | sm64_prog_jump_count >= 3;
 }
 
 bool SM64AP_CanLongJump() {
