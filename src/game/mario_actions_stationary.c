@@ -29,7 +29,7 @@ s32 check_common_idle_cancels(struct MarioState *m) {
         return set_mario_action(m, ACT_SHOCKWAVE_BOUNCE, 0);
     }
 
-    if (m->input & INPUT_A_PRESSED) {
+    if ((m->input & INPUT_A_PRESSED) && SM64AP_CanJump()) {
         return set_jumping_action(m, ACT_JUMP, 0);
     }
 
@@ -849,7 +849,7 @@ s32 check_common_landing_cancels(struct MarioState *m, u32 action) {
         return set_mario_action(m, ACT_IDLE, 0);
     }
 
-    if (m->input & INPUT_A_PRESSED) {
+    if ((m->input & INPUT_A_PRESSED) && SM64AP_CanJump()) {
         if (!action) {
             return set_jump_from_landing(m);
         } else {

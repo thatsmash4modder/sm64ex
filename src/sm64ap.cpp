@@ -649,6 +649,30 @@ bool SM64AP_CheckOptionsForce(int option, bool original) {
     return original;
 }
 
+bool SM64AP_HasAnyJump() {
+    return SM64AP_CanJump() || SM64AP_CanLongJump() || SM64AP_CanSideFlip() || SM64AP_CanBackflip()
+}
+
+u32 SM64AP_GetBasicJump() {
+    if SM64AP_CanJump() {
+        return ACT_JUMP;
+    }
+
+    if SM64AP_CanBackflip() {
+        return ACT_BACKFLIP;
+    }
+
+    if SM64AP_CanBackflip() {
+        return ACT_SIDE_FLIP;
+    }
+
+    if SM64AP_CanBackflip() {
+        return ACT_LONG_JUMP;
+    }
+
+    return ACT_JUMP;
+}
+
 bool SM64AP_CanJump() {
     if (ArchiOptions.ProgJump == 1) {
         return false;

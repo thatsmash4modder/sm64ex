@@ -802,7 +802,7 @@ s32 act_walking(struct MarioState *m) {
         return begin_braking_action(m);
     }
 
-    if (m->input & INPUT_A_PRESSED) {
+    if ((m->input & INPUT_A_PRESSED) && SM64AP_CanJump()) {
         return set_jump_from_landing(m);
     }
 
@@ -1092,7 +1092,7 @@ s32 act_decelerating(struct MarioState *m) {
             return set_mario_action(m, ACT_BEGIN_SLIDING, 0);
         }
 
-        if (m->input & INPUT_A_PRESSED) {
+        if ((m->input & INPUT_A_PRESSED) && SM64AP_CanJump()) {
             return set_jump_from_landing(m);
         }
 
@@ -1268,7 +1268,7 @@ s32 act_crawling(struct MarioState *m) {
         return set_mario_action(m, ACT_STOP_CRAWLING, 0);
     }
 
-    if (m->input & INPUT_A_PRESSED) {
+    if ((m->input & INPUT_A_PRESSED) && SM64AP_CanJump()) {
         return set_jumping_action(m, ACT_JUMP, 0);
     }
 
@@ -1424,7 +1424,7 @@ void common_slide_action(struct MarioState *m, u32 endAction, u32 airAction, s32
 s32 common_slide_action_with_jump(struct MarioState *m, u32 stopAction, u32 jumpAction, u32 airAction,
                                   s32 animation) {
     if (m->actionTimer == 5) {
-        if (m->input & INPUT_A_PRESSED) {
+        if ((m->input & INPUT_A_PRESSED) && SM64AP_CanJump()) {
             return set_jumping_action(m, jumpAction, 0);
         }
     } else {
@@ -1483,7 +1483,7 @@ s32 act_crouch_slide(struct MarioState *m) {
         }
     }
 
-    if (m->input & INPUT_A_PRESSED) {
+    if ((m->input & INPUT_A_PRESSED) && SM64AP_CanJump()) {
         return set_jumping_action(m, ACT_JUMP, 0);
     }
 

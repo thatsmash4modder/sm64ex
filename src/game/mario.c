@@ -997,15 +997,7 @@ u32 set_mario_action(struct MarioState *m, u32 action, u32 actionArg) {
         || (action == ACT_LONG_JUMP && !SM64AP_CanLongJump())
         || (action == ACT_SIDE_FLIP && !SM64AP_CanSideFlip())
     ) {
-        action = ACT_JUMP;
-    }
-
-    if (action == ACT_JUMP && !SM64AP_CanJump()) {
-        action = m->prevAction;
-    }
-
-    if (action == ACT_PUNCHING && !SM64AP_CanPunch()) {
-        action = m->prevAction;
+        action = SM64AP_GetBasicJump();
     }
 
     switch (action & ACT_GROUP_MASK) {
@@ -1146,7 +1138,7 @@ s32 hurt_and_set_mario_action(struct MarioState *m, u32 action, u32 actionArg, s
  * actions. A common variant of the below function.
  */
 s32 check_common_action_exits(struct MarioState *m) {
-    if (m->input & INPUT_A_PRESSED) {
+    if ((m->input & INPUT_A_PRESSED) && SM64AP_CanJump()) {
         return set_mario_action(m, ACT_JUMP, 0);
     }
     if (m->input & INPUT_OFF_FLOOR) {
