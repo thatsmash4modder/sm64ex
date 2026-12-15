@@ -151,7 +151,7 @@ static const u8 *archipelagoOptions[] = {
     toggleStr[2],
     toggleStr[3],
     toggleStr[4],
-}
+};
 
 enum OptType {
     OPT_INVALID = 0,
