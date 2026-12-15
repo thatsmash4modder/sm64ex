@@ -107,6 +107,10 @@ static const u8 optsCheatsStr[][64] = {
     { TEXT_OPT_CHEAT9 },
 };
 
+static const u8 optsArchipelagoOptionsStr[][64] = {
+    { TEXT_OPT_ARCHI1 },
+};
+
 static const u8 bindStr[][32] = {
     { TEXT_OPT_UNBOUND },
     { TEXT_OPT_PRESSKEY },
@@ -141,9 +145,9 @@ static const u8 *vsyncChoices[] = {
 };
 
 static const u8 *archipelagoOptions[][16] = {
-    { "Default" },
-    { "Force On" },
-    { "Force Off" },
+    { TEXT_ARCHI_DEFAULT },
+    { TEXT_ARCHI_ON },
+    { TEXT_ARCHI_OFF },
 }
 
 enum OptType {
@@ -290,7 +294,7 @@ static struct Option optsCheats[] = {
     DEF_OPT_TOGGLE( optsCheatsStr[6], &Cheats.ExitAnywhere ),
     DEF_OPT_TOGGLE( optsCheatsStr[7], &Cheats.HugeMario ),
     DEF_OPT_TOGGLE( optsCheatsStr[8], &Cheats.TinyMario ),
-    DEF_OPT_CHOICE( "Test Option", &testVariable, archipelagoOptions ),
+    DEF_OPT_CHOICE( optsArchipelagoOptionsStr[0], &testVariable, archipelagoOptions ),
 
 };
 
