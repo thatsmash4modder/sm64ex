@@ -116,7 +116,7 @@ static const u8 optsCheatsStr[][64] = {
 };
 
 static const u8 optsArchipelagoOptionsStr[][64] = {
-    { TEXT_OPT_ARCHI_TJ },
+    { TEXT_OPT_ARCHI_PJ },
     { TEXT_OPT_ARCHI_LJ },
     { TEXT_OPT_ARCHI_BF },
     { TEXT_OPT_ARCHI_SF },
@@ -126,6 +126,8 @@ static const u8 optsArchipelagoOptionsStr[][64] = {
     { TEXT_OPT_ARCHI_KK },
     { TEXT_OPT_ARCHI_CB },
     { TEXT_OPT_ARCHI_LG },
+    { TEXT_OPT_ARCHI_PH },
+    { TEXT_OPT_ARCHI_GB },
 };
 
 static const u8 bindStr[][32] = {
@@ -332,6 +334,8 @@ static struct Option optsArchipelago[] = {
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[7], &ArchiOptions.Kick, archipelagoOptions ),
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[8], &ArchiOptions.Climb, archipelagoOptions ),
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[9], &ArchiOptions.LedgeGrab, archipelagoOptions ),
+    DEF_OPT_CHOICE( optsArchipelagoOptionsStr[10], &ArchiOptions.Punch, archipelagoOptions ),
+    DEF_OPT_CHOICE( optsArchipelagoOptionsStr[11], &ArchiOptions.Grab, archipelagoOptions ),
 };
 
 /* submenu definitions */
