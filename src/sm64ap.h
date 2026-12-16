@@ -131,7 +131,7 @@ AP_EXTERN_C bool SM64AP_CanLedgeGrab();
 AP_EXTERN_C bool SM64AP_CanPunch();
 AP_EXTERN_C bool SM64AP_CanGrab();
 
-AP_EXTERN_C bool SM64AP_CheckSpecifiedJump();
+AP_EXTERN_C bool SM64AP_CheckSpecifiedJump(u32 action);
 AP_EXTERN_C bool SM64AP_CanGenericJump();
 
 // Send Item

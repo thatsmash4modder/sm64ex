@@ -639,7 +639,7 @@ void SM64AP_DeathLinkSend() {
     }
 }
 
-bool SM64AP_CheckSpecifiedJump(int action) {
+bool SM64AP_CheckSpecifiedJump(u32 action) {
     switch (action) {
         case ACT_DOUBLE_JUMP:
             return SM64AP_CanDoubleJump();
