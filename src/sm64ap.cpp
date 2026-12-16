@@ -1,5 +1,6 @@
 #include "sm64ap.h"
 #include "Archipelago.h"
+#include "sm64.h"
 
 extern "C" {
     #include "game/print.h"
@@ -41,6 +42,7 @@ bool sm64_have_painting[NUM_PAINTING_LOCKS];
 int sm64_completion_type = 0;
 std::bitset<SM64AP_NUM_ABILITIES> sm64_have_abilities;
 int sm64_prog_jump_count = 0;
+int generic_jump_type = 0;
 int* sm64_clockaction = nullptr;
 int sm64_key_piece_count = 1;
 int sm64_key_pieces = 0;
@@ -637,6 +639,24 @@ void SM64AP_DeathLinkSend() {
     }
 }
 
+bool SM64AP_CheckSpecifiedJump(int action) {
+    switch (action) {
+        case ACT_DOUBLE_JUMP:
+            return SM64AP_CanDoubleJump();
+        case ACT_TRIPLE_JUMP:
+        case ACT_FLYING_TRIPLE_JUMP:
+            return SM64AP_CanTripleJump();
+        case ACT_BACKFLIP:
+            return SM64AP_CanBackflip();
+        case ACT_LONG_JUMP:
+            return SM64AP_CanLongJump();
+        case ACT_SIDE_FLIP:
+            return SM64AP_CanSideFlip();
+    }
+
+    return SM64AP_CanJump();
+}
+
 bool SM64AP_CheckOptionsForce(int option, bool original) {
     if (option == 1) {
         return true;
@@ -647,6 +667,17 @@ bool SM64AP_CheckOptionsForce(int option, bool original) {
     }
 
     return original;
+}
+
+bool SM64AP_CanGenericJump() {
+    switch (generic_jump_type) {
+        case 0:
+            return SM64AP_CanJump();
+        case 1:
+            return SM64AP_CanJump() || SM64AP_CanBackflip() || SM64AP_CanSideFlip() || SM64AP_CanLongJump();
+        case 2:
+            return true;
+    }
 }
 
 bool SM64AP_CanJump() {

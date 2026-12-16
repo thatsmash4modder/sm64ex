@@ -1055,23 +1055,35 @@ s32 set_jump_from_landing(struct MarioState *m) {
         } else {
             switch (m->prevAction) {
                 case ACT_JUMP_LAND:
-                    set_mario_action(m, ACT_DOUBLE_JUMP, 0);
+                    if (SM64AP_CanDoubleJump()) {
+                        set_mario_action(m, ACT_DOUBLE_JUMP, 0);
+                    } else if (SM64AP_CanJump()) {
+                        set_mario_action(m, ACT_JUMP, 0);
+                    }
                     break;
 
                 case ACT_FREEFALL_LAND:
-                    set_mario_action(m, ACT_DOUBLE_JUMP, 0);
+                    if (SM64AP_CanDoubleJump()) {
+                        set_mario_action(m, ACT_DOUBLE_JUMP, 0);
+                    } else if (SM64AP_CanJump()) {
+                        set_mario_action(m, ACT_JUMP, 0);
+                    }
                     break;
 
                 case ACT_SIDE_FLIP_LAND_STOP:
-                    set_mario_action(m, ACT_DOUBLE_JUMP, 0);
+                    if (SM64AP_CanDoubleJump()) {
+                        set_mario_action(m, ACT_DOUBLE_JUMP, 0);
+                    } else if (SM64AP_CanJump()) {
+                        set_mario_action(m, ACT_JUMP, 0);
+                    }
                     break;
 
                 case ACT_DOUBLE_JUMP_LAND:
                     // If Mario has a wing cap, he ignores the typical speed
                     // requirement for a triple jump.
-                    if (m->flags & MARIO_WING_CAP) {
+                    if ((m->flags & MARIO_WING_CAP) && SM64AP_CanTripleJump()) {
                         set_mario_action(m, ACT_FLYING_TRIPLE_JUMP, 0);
-                    } else if (m->forwardVel > 20.0f) {
+                    } else if ((m->forwardVel > 20.0f) && SM64AP_CanTripleJump()) {
                         set_mario_action(m, ACT_TRIPLE_JUMP, 0);
                     } else {
                         set_mario_action(m, ACT_JUMP, 0);

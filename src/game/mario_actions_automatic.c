@@ -199,7 +199,7 @@ s32 act_climbing_pole(struct MarioState *m) {
     }
 #endif
 
-    if (m->input & INPUT_A_PRESSED) {
+    if ((m->input & INPUT_A_PRESSED) && SM64AP_CanGenericJump()) {
         add_tree_leaf_particles(m);
         m->faceAngle[1] += 0x8000;
         return set_mario_action(m, ACT_WALL_KICK_AIR, 0);
@@ -283,7 +283,7 @@ s32 act_top_of_pole_transition(struct MarioState *m) {
 s32 act_top_of_pole(struct MarioState *m) {
     UNUSED struct Object *marioObj = m->marioObj;
 
-    if (m->input & INPUT_A_PRESSED) {
+    if ((m->input & INPUT_A_PRESSED) && SM64AP_CanGenericJump()) {
         return set_mario_action(m, ACT_TOP_OF_POLE_JUMP, 0);
     }
     if (m->controller->stickY < -16.0f) {

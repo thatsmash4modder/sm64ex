@@ -50,7 +50,7 @@ s32 check_common_idle_cancels(struct MarioState *m) {
         return set_mario_action(m, ACT_WALKING, 0);
     }
 
-    if (m->input & INPUT_B_PRESSED) {
+    if ((m->input & INPUT_B_PRESSED) && SM64AP_CanPunch()) {
         return set_mario_action(m, ACT_PUNCHING, 0);
     }
 
@@ -505,7 +505,7 @@ s32 act_standing_against_wall(struct MarioState *m) {
         return set_mario_action(m, ACT_FIRST_PERSON, 0);
     }
 
-    if (m->input & INPUT_B_PRESSED) {
+    if ((m->input & INPUT_B_PRESSED) && SM64AP_CanPunch()) {
         return set_mario_action(m, ACT_PUNCHING, 0);
     }
 
@@ -539,7 +539,11 @@ s32 act_crouching(struct MarioState *m) {
     }
 
     if (m->input & INPUT_A_PRESSED) {
-        return set_jumping_action(m, ACT_BACKFLIP, 0);
+        if (SM64AP_CanBackflip()) {
+            return set_jumping_action(m, ACT_BACKFLIP, 0);
+        } else if (SM64AP_CanJump()) {
+            return set_jumping_action(m, ACT_JUMP, 0);
+        }
     }
 
     if (m->input & INPUT_OFF_FLOOR) {
@@ -634,7 +638,7 @@ s32 act_braking_stop(struct MarioState *m) {
         return set_mario_action(m, ACT_FREEFALL, 0);
     }
 
-    if (m->input & INPUT_B_PRESSED) {
+    if ((m->input & INPUT_B_PRESSED) && SM64AP_CanPunch()) {
         return set_mario_action(m, ACT_PUNCHING, 0);
     }
 
@@ -708,7 +712,11 @@ s32 act_start_crouching(struct MarioState *m) {
     }
 
     if (m->input & INPUT_A_PRESSED) {
-        return set_jumping_action(m, ACT_BACKFLIP, 0);
+        if (SM64AP_CanBackflip()) {
+            return set_jumping_action(m, ACT_BACKFLIP, 0);
+        } else if (SM64AP_CanJump()) {
+            return set_jumping_action(m, ACT_JUMP, 0);
+        }
     }
 
     if (m->input & INPUT_ABOVE_SLIDE) {
@@ -733,7 +741,11 @@ s32 act_stop_crouching(struct MarioState *m) {
     }
 
     if (m->input & INPUT_A_PRESSED) {
-        return set_jumping_action(m, ACT_BACKFLIP, 0);
+        if (SM64AP_CanBackflip()) {
+            return set_jumping_action(m, ACT_BACKFLIP, 0);
+        } else if (SM64AP_CanJump()) {
+            return set_jumping_action(m, ACT_JUMP, 0);
+        }
     }
 
     if (m->input & INPUT_ABOVE_SLIDE) {
@@ -840,7 +852,7 @@ s32 landing_step(struct MarioState *m, s32 arg1, u32 action) {
     return 0;
 }
 
-s32 check_common_landing_cancels(struct MarioState *m, u32 action) {
+s32 check_common_landing_cancels(struct MarioState *m, u32 action, bool actionCheck) {
     if (m->input & INPUT_UNKNOWN_10) {
         return set_mario_action(m, ACT_SHOCKWAVE_BOUNCE, 0);
     }
@@ -849,7 +861,7 @@ s32 check_common_landing_cancels(struct MarioState *m, u32 action) {
         return set_mario_action(m, ACT_IDLE, 0);
     }
 
-    if ((m->input & INPUT_A_PRESSED) && SM64AP_CanJump()) {
+    if ((m->input & INPUT_A_PRESSED) && actionCheck) {
         if (!action) {
             return set_jump_from_landing(m);
         } else {
@@ -861,7 +873,7 @@ s32 check_common_landing_cancels(struct MarioState *m, u32 action) {
         return check_common_action_exits(m);
     }
 
-    if (m->input & INPUT_B_PRESSED) {
+    if ((m->input & INPUT_B_PRESSED) && SM64AP_CanPunch()) {
         return set_mario_action(m, ACT_PUNCHING, 0);
     }
 
@@ -869,7 +881,7 @@ s32 check_common_landing_cancels(struct MarioState *m, u32 action) {
 }
 
 s32 act_jump_land_stop(struct MarioState *m) {
-    if (check_common_landing_cancels(m, 0)) {
+    if (check_common_landing_cancels(m, 0, true)) {
         return 1;
     }
 
@@ -878,7 +890,7 @@ s32 act_jump_land_stop(struct MarioState *m) {
 }
 
 s32 act_double_jump_land_stop(struct MarioState *m) {
-    if (check_common_landing_cancels(m, 0)) {
+    if (check_common_landing_cancels(m, 0, true)) {
         return 1;
     }
 
@@ -887,7 +899,7 @@ s32 act_double_jump_land_stop(struct MarioState *m) {
 }
 
 s32 act_side_flip_land_stop(struct MarioState *m) {
-    if (check_common_landing_cancels(m, 0)) {
+    if (check_common_landing_cancels(m, 0, true)) {
         return 1;
     }
 
@@ -897,7 +909,7 @@ s32 act_side_flip_land_stop(struct MarioState *m) {
 }
 
 s32 act_freefall_land_stop(struct MarioState *m) {
-    if (check_common_landing_cancels(m, 0)) {
+    if (check_common_landing_cancels(m, 0, true)) {
         return 1;
     }
 
@@ -906,7 +918,7 @@ s32 act_freefall_land_stop(struct MarioState *m) {
 }
 
 s32 act_triple_jump_land_stop(struct MarioState *m) {
-    if (check_common_landing_cancels(m, ACT_JUMP)) {
+    if (check_common_landing_cancels(m, ACT_JUMP, SM64AP_CanJump())) {
         return 1;
     }
 
@@ -919,7 +931,7 @@ s32 act_backflip_land_stop(struct MarioState *m) {
         m->input &= -3;
     }
 
-    if (check_common_landing_cancels(m, ACT_BACKFLIP)) {
+    if (check_common_landing_cancels(m, ACT_BACKFLIP, SM64AP_CanBackflip())) {
         return 1;
     }
 
@@ -930,7 +942,7 @@ s32 act_backflip_land_stop(struct MarioState *m) {
 s32 act_lava_boost_land(struct MarioState *m) {
     m->input &= -0x2011;
 
-    if (check_common_landing_cancels(m, 0)) {
+    if (check_common_landing_cancels(m, 0, true)) {
         return 1;
     }
 
@@ -940,7 +952,7 @@ s32 act_lava_boost_land(struct MarioState *m) {
 
 s32 act_long_jump_land_stop(struct MarioState *m) {
     m->input &= -0x2001;
-    if (check_common_landing_cancels(m, ACT_JUMP)) {
+    if (check_common_landing_cancels(m, ACT_JUMP, SM64AP_CanJump())) {
         return 1;
     }
 
