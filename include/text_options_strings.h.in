@@ -106,6 +106,19 @@
 #define TEXT_OPT_ARCHI_LG  _("LEDGE GRAB")
 #define TEXT_OPT_ARCHI_PH  _("PUNCH")
 #define TEXT_OPT_ARCHI_GB  _("GRAB")
+#define TEXT_OPT_ARCHI_SR  _("SHELL RIDING")
+#define TEXT_OPT_ARCHI_Tw  _("TWIRLING")
+#define TEXT_OPT_ARCHI_LB  _("LAVA BOUNCE")
+#define TEXT_OPT_ARCHI_WR  _("WIND RIDING")
+#define TEXT_OPT_ARCHI_TP  _("TELEPORTERS")
+#define TEXT_OPT_ARCHI_TK  _("TALKING")
+#define TEXT_OPT_ARCHI_BT  _("BUTTONS")
+#define TEXT_OPT_ARCHI_CO  _("COINS")
+#define TEXT_OPT_ARCHI_SW  _("SWIMMING")
+#define TEXT_OPT_ARCHI_MP  _("MOVING PLATFORMS")
+#define TEXT_OPT_ARCHI_TTC  _("TTC CLOCK SPEED")
+#define TEXT_OPT_ARCHI_WDW  _("WDW WATER LEVEL")
+#define TEXT_OPT_ARCHI_THI  _("THI PIPES")
 
 
 #else // VERSION
@@ -190,6 +203,19 @@
 #define TEXT_OPT_ARCHI_LG  _("Ledge Grab")
 #define TEXT_OPT_ARCHI_PH  _("Punch")
 #define TEXT_OPT_ARCHI_GB  _("Grab")
+#define TEXT_OPT_ARCHI_SR  _("Shell Riding")
+#define TEXT_OPT_ARCHI_Tw  _("Twirling")
+#define TEXT_OPT_ARCHI_LB  _("Lava Bounce")
+#define TEXT_OPT_ARCHI_WR  _("Wind Riding")
+#define TEXT_OPT_ARCHI_TP  _("Teleporters")
+#define TEXT_OPT_ARCHI_TK  _("Talking")
+#define TEXT_OPT_ARCHI_BT  _("Buttons")
+#define TEXT_OPT_ARCHI_CO  _("Coins")
+#define TEXT_OPT_ARCHI_SW  _("Swimming")
+#define TEXT_OPT_ARCHI_MP  _("Moving Platforms")
+#define TEXT_OPT_ARCHI_TTC  _("TTC Clock Speed")
+#define TEXT_OPT_ARCHI_WDW  _("WDW Water Level")
+#define TEXT_OPT_ARCHI_THI  _("THI Pipes")
 
 
 #endif // VERSION

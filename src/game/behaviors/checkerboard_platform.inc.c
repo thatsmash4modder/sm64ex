@@ -1,3 +1,5 @@
+#include "../../sm64ap.h"
+
 // checkerboard_platform.c.inc
 
 struct Struct8032F754 D_8032F754[] = { { 145, { 0.7f, 1.5f, 0.7f }, 7.0f },

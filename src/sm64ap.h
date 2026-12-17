@@ -40,6 +40,20 @@ extern "C" {
 #define SM64AP_ID_CLIMB (SM64AP_ABILITY_OFFSET+9)
 #define SM64AP_ID_LEDGEGRAB (SM64AP_ABILITY_OFFSET+10)
 
+#define SM64AP_ID_SHELLRIDE (SM64AP_ABILITY_OFFSET+11)
+#define SM64AP_ID_TWIRLING (SM64AP_ABILITY_OFFSET+12)
+#define SM64AP_ID_LAVABOUNCE (SM64AP_ABILITY_OFFSET+13)
+#define SM64AP_ID_WINDRIDE (SM64AP_ABILITY_OFFSET+14)
+#define SM64AP_ID_TELEPORTER (SM64AP_ABILITY_OFFSET+15)
+#define SM64AP_ID_TALK (SM64AP_ABILITY_OFFSET+16)
+#define SM64AP_ID_BUTTONS (SM64AP_ABILITY_OFFSET+17)
+#define SM64AP_ID_COINS (SM64AP_ABILITY_OFFSET+18)
+#define SM64AP_ID_SWIM (SM64AP_ABILITY_OFFSET+19)
+#define SM64AP_ID_MOVING_PLATS (SM64AP_ABILITY_OFFSET+19)
+#define SM64AP_ID_TTC_CLOCKSPEED (SM64AP_ABILITY_OFFSET+20)
+#define SM64AP_ID_WDW_WATERLEVEL (SM64AP_ABILITY_OFFSET+21)
+#define SM64AP_ID_THI_PIPES (SM64AP_ABILITY_OFFSET+22)
+
 
 #define SM64AP_ID_PROGJUMP (SM64AP_ABILITY_OFFSET+30)
 
@@ -71,7 +85,7 @@ extern "C" {
 
 #define SM64AP_NUM_LOCS 244
 
-#define SM64AP_NUM_ABILITIES 11
+#define SM64AP_NUM_ABILITIES 23
 
 struct OptionsList {
     u32         ProgJump;
@@ -86,6 +100,19 @@ struct OptionsList {
     u32         LedgeGrab;
     u32         Punch;
     u32         Grab;
+    u32         ShellRide;
+    u32         Twirling;
+    u32         LavaBounce;
+    u32         WindRide;
+    u32         Teleporter;
+    u32         Talk;
+    u32         Buttons;
+    u32         Coins;
+    u32         Swim;
+    u32         MovingPlats;
+    u32         TTCClockSpeed;
+    u32         WDWWaterLevel;
+    u32         THIPipes;
 };
 
 extern struct OptionsList ArchiOptions;
@@ -130,6 +157,19 @@ AP_EXTERN_C bool SM64AP_CanClimb();
 AP_EXTERN_C bool SM64AP_CanLedgeGrab();
 AP_EXTERN_C bool SM64AP_CanPunch();
 AP_EXTERN_C bool SM64AP_CanGrab();
+AP_EXTERN_C bool SM64AP_CanShellRide();
+AP_EXTERN_C bool SM64AP_CanTwirl();
+AP_EXTERN_C bool SM64AP_CanLavaBounce();
+AP_EXTERN_C bool SM64AP_CanWindRide();
+AP_EXTERN_C bool SM64AP_CanTeleport();
+AP_EXTERN_C bool SM64AP_CanTalk();
+AP_EXTERN_C bool SM64AP_CanPressButtons();
+AP_EXTERN_C bool SM64AP_CanGetCoins();
+AP_EXTERN_C bool SM64AP_CanSwim();
+AP_EXTERN_C bool SM64AP_CanMovePlatforms();
+AP_EXTERN_C bool SM64AP_CanChangeTTCClockSpeed();
+AP_EXTERN_C bool SM64AP_CanChangeWDWWaterLevel();
+AP_EXTERN_C bool SM64AP_CanUseTHIPipes();
 
 AP_EXTERN_C bool SM64AP_CheckSpecifiedJump(u32 action);
 AP_EXTERN_C bool SM64AP_CanGenericJump();

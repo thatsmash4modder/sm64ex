@@ -128,6 +128,19 @@ static const u8 optsArchipelagoOptionsStr[][64] = {
     { TEXT_OPT_ARCHI_LG },
     { TEXT_OPT_ARCHI_PH },
     { TEXT_OPT_ARCHI_GB },
+    { TEXT_OPT_ARCHI_SR },
+    { TEXT_OPT_ARCHI_Tw },
+    { TEXT_OPT_ARCHI_LB },
+    { TEXT_OPT_ARCHI_WR },
+    { TEXT_OPT_ARCHI_TP },
+    { TEXT_OPT_ARCHI_TK },
+    { TEXT_OPT_ARCHI_BT },
+    { TEXT_OPT_ARCHI_CO },
+    { TEXT_OPT_ARCHI_SW },
+    { TEXT_OPT_ARCHI_MP },
+    { TEXT_OPT_ARCHI_TTC },
+    { TEXT_OPT_ARCHI_WDW },
+    { TEXT_OPT_ARCHI_THI },
 };
 
 static const u8 bindStr[][32] = {
@@ -336,6 +349,19 @@ static struct Option optsArchipelago[] = {
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[9], &ArchiOptions.LedgeGrab, archipelagoOptions ),
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[10], &ArchiOptions.Punch, archipelagoOptions ),
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[11], &ArchiOptions.Grab, archipelagoOptions ),
+    DEF_OPT_CHOICE( optsArchipelagoOptionsStr[12], &ArchiOptions.ShellRide, archipelagoOptions ),
+    DEF_OPT_CHOICE( optsArchipelagoOptionsStr[13], &ArchiOptions.Twirling, archipelagoOptions ),
+    DEF_OPT_CHOICE( optsArchipelagoOptionsStr[14], &ArchiOptions.LavaBounce, archipelagoOptions ),
+    DEF_OPT_CHOICE( optsArchipelagoOptionsStr[15], &ArchiOptions.WindRide, archipelagoOptions ),
+    DEF_OPT_CHOICE( optsArchipelagoOptionsStr[16], &ArchiOptions.Teleporter, archipelagoOptions ),
+    DEF_OPT_CHOICE( optsArchipelagoOptionsStr[17], &ArchiOptions.Talk, archipelagoOptions ),
+    DEF_OPT_CHOICE( optsArchipelagoOptionsStr[18], &ArchiOptions.Buttons, archipelagoOptions ),
+    DEF_OPT_CHOICE( optsArchipelagoOptionsStr[19], &ArchiOptions.Coins, archipelagoOptions ),
+    DEF_OPT_CHOICE( optsArchipelagoOptionsStr[20], &ArchiOptions.Swim, archipelagoOptions ),
+    DEF_OPT_CHOICE( optsArchipelagoOptionsStr[21], &ArchiOptions.MovingPlats, archipelagoOptions ),
+    DEF_OPT_CHOICE( optsArchipelagoOptionsStr[22], &ArchiOptions.TTCClockSpeed, archipelagoOptions ),
+    DEF_OPT_CHOICE( optsArchipelagoOptionsStr[23], &ArchiOptions.WDWWaterLevel, archipelagoOptions ),
+    DEF_OPT_CHOICE( optsArchipelagoOptionsStr[24], &ArchiOptions.THIPipes, archipelagoOptions ),
 };
 
 /* submenu definitions */

@@ -748,6 +748,58 @@ bool SM64AP_CanLedgeGrab() {
     return SM64AP_CheckOptionsForce(ArchiOptions.LedgeGrab, sm64_have_abilities[SM64AP_ID_LEDGEGRAB - SM64AP_ABILITY_OFFSET]);
 }
 
+bool SM64AP_CanShellRide() {
+    return SM64AP_CheckOptionsForce(ArchiOptions.ShellRide, sm64_have_abilities[SM64AP_ID_SHELLRIDE - SM64AP_ABILITY_OFFSET]);
+}
+
+bool SM64AP_CanTwirl() {
+    return SM64AP_CheckOptionsForce(ArchiOptions.Twirling, sm64_have_abilities[SM64AP_ID_TWIRLING - SM64AP_ABILITY_OFFSET]);
+}
+
+bool SM64AP_CanLavaBounce() {
+    return SM64AP_CheckOptionsForce(ArchiOptions.LavaBounce, sm64_have_abilities[SM64AP_ID_LAVABOUNCE - SM64AP_ABILITY_OFFSET]);
+}
+
+bool SM64AP_CanWindRide() {
+    return SM64AP_CheckOptionsForce(ArchiOptions.WindRide, sm64_have_abilities[SM64AP_ID_WINDRIDE - SM64AP_ABILITY_OFFSET]);
+}
+
+bool SM64AP_CanTeleport() {
+    return SM64AP_CheckOptionsForce(ArchiOptions.Teleporter, sm64_have_abilities[SM64AP_ID_TELEPORTER - SM64AP_ABILITY_OFFSET]);
+}
+
+bool SM64AP_CanTalk() {
+    return SM64AP_CheckOptionsForce(ArchiOptions.Talk, sm64_have_abilities[SM64AP_ID_TALK - SM64AP_ABILITY_OFFSET]);
+}
+
+bool SM64AP_CanPressButtons() {
+    return SM64AP_CheckOptionsForce(ArchiOptions.Buttons, sm64_have_abilities[SM64AP_ID_BUTTONS - SM64AP_ABILITY_OFFSET]);
+}
+
+bool SM64AP_CanGetCoins() {
+    return SM64AP_CheckOptionsForce(ArchiOptions.Coins, sm64_have_abilities[SM64AP_ID_COINS - SM64AP_ABILITY_OFFSET]);
+}
+
+bool SM64AP_CanSwim() {
+    return SM64AP_CheckOptionsForce(ArchiOptions.Swim, sm64_have_abilities[SM64AP_ID_SWIM - SM64AP_ABILITY_OFFSET]);
+}
+
+bool SM64AP_CanMovePlatforms() {
+    return SM64AP_CheckOptionsForce(ArchiOptions.MovingPlats, sm64_have_abilities[SM64AP_ID_MOVING_PLATS - SM64AP_ABILITY_OFFSET]);
+}
+
+bool SM64AP_CanChangeTTCClockSpeed() {
+    return SM64AP_CheckOptionsForce(ArchiOptions.TTCClockSpeed, sm64_have_abilities[SM64AP_ID_TTC_CLOCKSPEED - SM64AP_ABILITY_OFFSET]);
+}
+
+bool SM64AP_CanChangeWDWWaterLevel() {
+    return SM64AP_CheckOptionsForce(ArchiOptions.WDWWaterLevel, sm64_have_abilities[SM64AP_ID_WDW_WATERLEVEL - SM64AP_ABILITY_OFFSET]);
+}
+
+bool SM64AP_CanUseTHIPipes() {
+    return SM64AP_CheckOptionsForce(ArchiOptions.THIPipes, sm64_have_abilities[SM64AP_ID_THI_PIPES - SM64AP_ABILITY_OFFSET]);
+}
+
 
 void SM64AP_PrintNext() {
     if (AP_GetConnectionStatus() == AP_ConnectionStatus::Disconnected) {

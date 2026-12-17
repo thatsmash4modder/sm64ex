@@ -60,6 +60,11 @@ s32 lava_boost_on_wall(struct MarioState *m) {
 
     play_sound(SOUND_MARIO_ON_FIRE, m->marioObj->header.gfx.cameraToObject);
     update_mario_sound_and_camera(m);
+    
+    if (!SM64AP_CanLavaBounce()) {
+        m->health = 0xFF;
+    }
+
     return drop_and_set_mario_action(m, ACT_LAVA_BOOST, 1);
 }
 
@@ -2113,7 +2118,7 @@ s32 check_common_airborne_cancels(struct MarioState *m) {
         return drop_and_set_mario_action(m, ACT_SQUISHED, 0);
     }
 
-    if (m->floor->type == SURFACE_VERTICAL_WIND && (m->action & ACT_FLAG_ALLOW_VERTICAL_WIND_ACTION)) {
+    if (m->floor->type == SURFACE_VERTICAL_WIND && (m->action & ACT_FLAG_ALLOW_VERTICAL_WIND_ACTION) && SM64AP_CanWindRide()) {
         return drop_and_set_mario_action(m, ACT_VERTICAL_WIND, 0);
     }
 

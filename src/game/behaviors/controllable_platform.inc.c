@@ -1,3 +1,5 @@
+#include "../../sm64ap.h"
+
 // controllable_platform.c.inc
 
 static s8 D_80331694 = 0;
@@ -154,6 +156,10 @@ void bhv_controllable_platform_loop(void) {
     o->oAngleVelPitch = 0;
     o->oVelX = 0;
     o->oVelZ = 0;
+
+    if (!SM64AP_CanMovePlatforms()) {
+        return;
+    }
 
     switch (D_80331694) {
         case 0:

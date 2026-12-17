@@ -1,3 +1,4 @@
+#include "../../sm64ap.h"
 
 /**
  * Behavior for bhvSeesawPlatform.
@@ -36,7 +37,7 @@ void bhv_seesaw_platform_update(void) {
         cur_obj_play_sound_1(SOUND_ENV_BOAT_ROCKING1);
     }
 
-    if (gMarioObject->platform == o) {
+    if (gMarioObject->platform == o && SM64AP_CanMovePlatforms()) {
         // Rotate toward mario
         f32 rotation = o->oDistanceToMario * coss(o->oAngleToMario - o->oMoveAngleYaw);
         UNUSED s32 unused;

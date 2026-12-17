@@ -745,6 +745,10 @@ void reset_mario_pitch(struct MarioState *m) {
 }
 
 u32 interact_coin(struct MarioState *m, UNUSED u32 interactType, struct Object *o) {
+    if (!SM64AP_CanGetCoins()) {
+        return FALSE;
+    }
+
     m->numCoins += o->oDamageOrCoinValue;
     m->healCounter += 4 * o->oDamageOrCoinValue;
 
@@ -864,7 +868,7 @@ u32 interact_warp(struct MarioState *m, UNUSED u32 interactType, struct Object *
         if (action == ACT_TELEPORT_FADE_IN) {
             sJustTeleported = TRUE;
 
-        } else if (!sJustTeleported) {
+        } else if (!sJustTeleported && SM64AP_CanTeleport()) {
             if (action == ACT_IDLE || action == ACT_PANTING || action == ACT_STANDING_AGAINST_WALL
                 || action == ACT_CROUCHING) {
                 m->interactObj = o;
@@ -1441,7 +1445,7 @@ u32 interact_breakable(struct MarioState *m, UNUSED u32 interactType, struct Obj
 }
 
 u32 interact_koopa_shell(struct MarioState *m, UNUSED u32 interactType, struct Object *o) {
-    if (!(m->action & ACT_FLAG_RIDING_SHELL)) {
+    if (!(m->action & ACT_FLAG_RIDING_SHELL) && SM64AP_CanShellRide()) {
         u32 interaction = determine_interaction(m, o);
 
         if (interaction == INT_HIT_FROM_ABOVE || m->action == ACT_WALKING
@@ -1643,6 +1647,10 @@ u32 interact_grabbable(struct MarioState *m, u32 interactType, struct Object *o)
 
 u32 mario_can_talk(struct MarioState *m, u32 arg) {
     s16 val6;
+
+    if (!SM64AP_CanTalk()) {
+        return false;
+    }
 
     if ((m->action & ACT_FLAG_IDLE) != 0x00000000) {
         return TRUE;
@@ -1940,6 +1948,11 @@ void check_lava_boost(struct MarioState *m) {
         }
 
         update_mario_sound_and_camera(m);
+
+        if (!SM64AP_CanLavaBounce()) {
+            m->health = 0xFF;
+        }
+
         drop_and_set_mario_action(m, ACT_LAVA_BOOST, 0);
     }
 }

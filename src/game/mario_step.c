@@ -651,7 +651,10 @@ s32 perform_air_step(struct MarioState *m, u32 stepArg) {
     if (m->action != ACT_FLYING) {
         apply_gravity(m);
     }
-    apply_vertical_wind(m);
+
+    if (SM64AP_CanWindRide()) {
+        apply_vertical_wind(m);
+    }
 
     vec3f_copy(m->marioObj->header.gfx.pos, m->pos);
     vec3s_set(m->marioObj->header.gfx.angle, 0, m->faceAngle[1], 0);

@@ -1,3 +1,5 @@
+#include "../../sm64ap.h"
+
 /**
  * Behavior for bhvActivatedBackAndForthPlatform.
  * There are only 2 of these in the game; the BitFS gray elevator
@@ -65,7 +67,7 @@ void bhv_activated_back_and_forth_platform_update(void) {
 
     // oVelY is used for vertical platforms' movement and also for
     // horizontal platforms' dipping up/down when Mario gets on/off them
-    if (gMarioObject->platform == o) {
+    if (gMarioObject->platform == o && SM64AP_CanMovePlatforms()) {
         o->oVelY = -6.0f;
     } else {
         o->oVelY = 6.0f;

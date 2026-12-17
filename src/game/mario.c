@@ -996,6 +996,7 @@ u32 set_mario_action(struct MarioState *m, u32 action, u32 actionArg) {
         || (action == ACT_BACKFLIP && !SM64AP_CanBackflip())
         || (action == ACT_LONG_JUMP && !SM64AP_CanLongJump())
         || (action == ACT_SIDE_FLIP && !SM64AP_CanSideFlip())
+        || (action == ACT_TWIRLING && !SM64AP_CanTwirl())
     ) {
         action = ACT_JUMP;
     }
@@ -1535,6 +1536,10 @@ void update_mario_health(struct MarioState *m) {
                         m->health += 0x1A;
                     } else if (gDebugLevelSelect == 0) {
                         m->health -= (terrainIsSnow ? 3 : 1);
+                    }
+                    
+                    if (!SM64AP_CanSwim()) {
+                        m->health = 0xFF;
                     }
                 }
             }

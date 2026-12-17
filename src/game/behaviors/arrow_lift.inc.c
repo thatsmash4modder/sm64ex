@@ -1,3 +1,5 @@
+#include "../../sm64ap.h"
+
 /**
  * Behavior for WDW arrow lifts.
  * When a player stands on an arrow lift, it starts moving between
@@ -63,7 +65,7 @@ void bhv_arrow_lift_loop(void) {
         case ARROW_LIFT_ACT_IDLE:
             // Wait 61 frames before moving.
             if (o->oTimer > 60) {
-                if (gMarioObject->platform == o) {
+                if (gMarioObject->platform == o && SM64AP_CanMovePlatforms()) {
                     o->oAction = ARROW_LIFT_ACT_MOVING_AWAY;
                 }
             }

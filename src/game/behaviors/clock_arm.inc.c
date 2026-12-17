@@ -97,7 +97,7 @@ void bhv_rotating_clock_arm_loop(void) {
                 o->oAction++;
     } else if (o->oAction == 5) {
         // If Mario is touching the Tick Tock Clock painting...
-        if (1) {
+        if (SM64AP_CanChangeTTCClockSpeed()) {
             // And this is the minute hand...
             if (cur_obj_has_behavior(bhvClockMinuteHand)) {
                 // Set Tick Tick Clock's speed based on the angle of the hand.
@@ -118,6 +118,7 @@ void bhv_rotating_clock_arm_loop(void) {
             // Increment the action to stop animating the hands.
             o->oAction++;
         } else {
+            gTTCSpeedSetting = TTC_SPEED_RANDOM;
         }
     }
 
