@@ -56,6 +56,7 @@ extern "C" {
 
 
 #define SM64AP_ID_PROGJUMP (SM64AP_ABILITY_OFFSET+30)
+#define SM64AP_ID_PROGSLOPE (SM64AP_ABILITY_OFFSET+31)
 
 #define SM64AP_ID_CANNONUNLOCK(x) (SM64AP_ID_OFFSET+230+x)
 #define SM64AP_ID_PAINTINGUNLOCK(x) (SM64AP_ID_OFFSET+260+x)
@@ -110,6 +111,7 @@ struct OptionsList {
     u32         Coins;
     u32         Swim;
     u32         MovingPlats;
+    float       SlopeSlipperiness;
     u32         TTCClockSpeed;
     u32         WDWWaterLevel;
     u32         THIPipes;

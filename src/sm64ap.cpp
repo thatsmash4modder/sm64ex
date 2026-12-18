@@ -42,6 +42,7 @@ bool sm64_have_painting[NUM_PAINTING_LOCKS];
 int sm64_completion_type = 0;
 std::bitset<SM64AP_NUM_ABILITIES> sm64_have_abilities;
 int sm64_prog_jump_count = 0;
+int sm64_prog_slope_count = 0;
 int generic_jump_type = 0;
 int* sm64_clockaction = nullptr;
 int sm64_key_piece_count = 1;
@@ -137,6 +138,9 @@ void SM64AP_RecvItem(int64_t idx, bool notify) {
             break;
         case SM64AP_ID_PROGJUMP:
             sm64_prog_jump_count++;
+            break;
+        case SM64AP_ID_PROGSLOPE:
+            sm64_prog_slope_count++;
             break;
         case SM64AP_ID_1_HEALTH_PIP ... SM64AP_ID_GUST_TRAP:
             if(!notify) break;
@@ -702,6 +706,18 @@ bool SM64AP_CanTripleJump() {
     }
 
     return ArchiOptions.ProgJump >= 4 | sm64_prog_jump_count >= 3;
+}
+
+bool SM64AP_GetSlopeSlipperiness() {
+    return ArchiOptions.SlopeSlipperiness;
+    switch (sm64_prog_slope_count) {
+        case 0:
+            return 0.5;
+        case 1:
+            return 0.75;
+        default:
+            return 1;
+    }
 }
 
 bool SM64AP_CanPunch() {

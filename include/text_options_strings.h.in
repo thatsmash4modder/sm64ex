@@ -95,6 +95,7 @@
 #define TEXT_OPT_CHEAT9    _("TINY MARIO")
 
 #define TEXT_OPT_ARCHI_PJ  _("PROGRESSIVE JUMP")
+#define TEXT_OPT_ARCHI_SS  _("PROGRESSIVE SLOPE SLIPPERINESS")
 #define TEXT_OPT_ARCHI_LJ  _("LONG JUMP")
 #define TEXT_OPT_ARCHI_BF  _("BACKFLIP")
 #define TEXT_OPT_ARCHI_SF  _("SIDE FLIP")
@@ -192,6 +193,7 @@
 #define TEXT_OPT_CHEAT9    _("Tiny Mario")
 
 #define TEXT_OPT_ARCHI_PJ  _("Progressive Jump")
+#define TEXT_OPT_ARCHI_SS  _("Progressive Slope Slipperiness")
 #define TEXT_OPT_ARCHI_LJ  _("Long Jump")
 #define TEXT_OPT_ARCHI_BF  _("Backflip")
 #define TEXT_OPT_ARCHI_SF  _("Side Flip")
