@@ -431,6 +431,10 @@ s32 mario_get_floor_class(struct MarioState *m) {
                 floorClass = SURFACE_CLASS_VERY_SLIPPERY;
                 break;
         }
+
+        if (m->floor->normal.y < 0.5f) {
+            floorClass = SURFACE_CLASS_VERY_SLIPPERY;
+        }
     }
 
     // Crawling allows Mario to not slide on certain steeper surfaces.
