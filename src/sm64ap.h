@@ -111,7 +111,7 @@ struct OptionsList {
     u32         Coins;
     u32         Swim;
     u32         MovingPlats;
-    float       SlopeSlipperiness;
+    u32         SlopeSlipperiness;
     u32         TTCClockSpeed;
     u32         WDWWaterLevel;
     u32         THIPipes;
@@ -172,6 +172,7 @@ AP_EXTERN_C bool SM64AP_CanMovePlatforms();
 AP_EXTERN_C bool SM64AP_CanChangeTTCClockSpeed();
 AP_EXTERN_C bool SM64AP_CanChangeWDWWaterLevel();
 AP_EXTERN_C bool SM64AP_CanUseTHIPipes();
+AP_EXTERN_C float SM64AP_GetSlopeSlipperiness();
 
 AP_EXTERN_C bool SM64AP_CheckSpecifiedJump(u32 action);
 AP_EXTERN_C bool SM64AP_CanGenericJump();

@@ -708,8 +708,8 @@ bool SM64AP_CanTripleJump() {
     return ArchiOptions.ProgJump >= 4 | sm64_prog_jump_count >= 3;
 }
 
-bool SM64AP_GetSlopeSlipperiness() {
-    return ArchiOptions.SlopeSlipperiness;
+float SM64AP_GetSlopeSlipperiness() {
+    return (float)ArchiOptions.SlopeSlipperiness / 100.0f;
     switch (sm64_prog_slope_count) {
         case 0:
             return 0.5;

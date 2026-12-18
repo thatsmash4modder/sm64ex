@@ -359,7 +359,7 @@ static struct Option optsArchipelago[] = {
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[19], &ArchiOptions.Coins, archipelagoOptions ),
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[20], &ArchiOptions.Swim, archipelagoOptions ),
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[21], &ArchiOptions.MovingPlats, archipelagoOptions ),
-    DEF_OPT_SCROLL( optsArchipelagoOptionsStr[21], &ArchiOptions.SlopeSlipperiness, 0, 1, 0.01 ),
+    DEF_OPT_SCROLL( optsArchipelagoOptionsStr[21], &ArchiOptions.SlopeSlipperiness, 0, 100, 1 ),
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[22], &ArchiOptions.TTCClockSpeed, archipelagoOptions ),
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[23], &ArchiOptions.WDWWaterLevel, archipelagoOptions ),
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[24], &ArchiOptions.THIPipes, archipelagoOptions ),
