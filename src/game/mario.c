@@ -432,7 +432,7 @@ s32 mario_get_floor_class(struct MarioState *m) {
                 break;
         }
 
-        if (m->floor->normal.y < 0.5f) {
+        if (m->floor->normal.y < SM64AP_GetSlopeSlipperiness()) {
             floorClass = SURFACE_CLASS_VERY_SLIPPERY;
         }
     }
