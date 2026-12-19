@@ -1,4 +1,5 @@
 // wdw_water_level.c.inc
+#include "../../sm64ap.h"
 
 // called when WDW is loaded.
 void bhv_init_changing_water_level_loop(void) {
@@ -23,7 +24,7 @@ void bhv_water_level_diamond_loop(void) {
                     o->oAction++; // Sets to WATER_LEVEL_DIAMOND_ACT_IDLE
                 break;
             case WATER_LEVEL_DIAMOND_ACT_IDLE:
-                if (obj_check_if_collided_with_object(o, gMarioObject)) {
+                if (obj_check_if_collided_with_object(o, gMarioObject) && SM64AP_CanChangeWDWWaterLevel()) {
                     if (gWDWWaterLevelChanging == 0) {
                         o->oAction++; // Sets to WATER_LEVEL_DIAMOND_ACT_CHANGE_WATER_LEVEL
                         gWDWWaterLevelChanging = 1;

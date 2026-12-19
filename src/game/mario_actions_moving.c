@@ -321,6 +321,12 @@ void apply_slope_accel(struct MarioState *m) {
         } else {
             m->forwardVel -= slopeAccel * steepness;
         }
+
+        if (m->action == ACT_BURNING_GROUND) {
+            if (floorDYaw > 0x0100 || floorDYaw < -0x0100) {
+                m->faceAngle[1] += floorDYaw / 10;
+            }
+        }
     }
 
     m->slideYaw = m->faceAngle[1];

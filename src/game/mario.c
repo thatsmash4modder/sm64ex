@@ -411,27 +411,14 @@ s32 mario_get_floor_class(struct MarioState *m) {
             case SURFACE_NOT_SLIPPERY:
             case SURFACE_HARD_NOT_SLIPPERY:
             case SURFACE_SWITCH:
-                switch (SM64AP_GetTraction()) {
-                    case 0:
-                        floorClass = SURFACE_CLASS_VERY_SLIPPERY;
-                        break;
-                    case 1:
-                        floorClass = SURFACE_CLASS_SLIPPERY;
-                        break;
-                    default:
-                        floorClass = SURFACE_CLASS_NOT_SLIPPERY;
-                }
+                floorClass = SURFACE_CLASS_NOT_SLIPPERY;
                 break;
 
             case SURFACE_SLIPPERY:
             case SURFACE_NOISE_SLIPPERY:
             case SURFACE_HARD_SLIPPERY:
             case SURFACE_NO_CAM_COL_SLIPPERY:
-                if (SM64AP_GetTraction() == 0) {
-                    floorClass = SURFACE_CLASS_VERY_SLIPPERY;
-                } else {
-                    floorClass = SURFACE_CLASS_SLIPPERY;
-                }
+                floorClass = SURFACE_CLASS_SLIPPERY;
                 break;
 
             case SURFACE_VERY_SLIPPERY:
@@ -444,6 +431,21 @@ s32 mario_get_floor_class(struct MarioState *m) {
                 floorClass = SURFACE_CLASS_VERY_SLIPPERY;
                 break;
         }
+    }
+
+    switch (SM64AP_GetTraction()) {
+        case 0:
+            floorClass = SURFACE_CLASS_VERY_SLIPPERY;
+            break;
+        case 1:
+            switch (floorClass) {
+                case SURFACE_CLASS_NOT_SLIPPERY:
+                case SURFACE_DEFAULT:
+                    floorClass = SURFACE_CLASS_SLIPPERY;
+                    break;
+                default:
+                    floorClass = SURFACE_CLASS_VERY_SLIPPERY;
+            }
     }
 
     // Crawling allows Mario to not slide on certain steeper surfaces.
