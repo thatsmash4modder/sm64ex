@@ -143,6 +143,7 @@ static const u8 optsArchipelagoOptionsStr[][64] = {
     { TEXT_OPT_ARCHI_THI },
     { TEXT_OPT_ARCHI_SS },
     { TEXT_OPT_ARCHI_PT },
+    { TEXT_OPT_ARCHI_BRU },
 };
 
 static const u8 bindStr[][32] = {
@@ -361,6 +362,7 @@ static struct Option optsArchipelago[] = {
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[19], &ArchiOptions.Coins, archipelagoOptions ),
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[20], &ArchiOptions.Swim, archipelagoOptions ),
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[21], &ArchiOptions.MovingPlats, archipelagoOptions ),
+    DEF_OPT_CHOICE( optsArchipelagoOptionsStr[27], &ArchiOptions.BurnRunUphill, archipelagoOptions ),
     DEF_OPT_SCROLL( optsArchipelagoOptionsStr[25], &ArchiOptions.SlopeSlipperiness, 0, 100, 1 ),
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[26], &ArchiOptions.ProgTraction, archipelagoProgOptions ),
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[22], &ArchiOptions.TTCClockSpeed, archipelagoOptions ),
@@ -389,7 +391,7 @@ static struct Option optsMain[] = {
     DEF_OPT_SUBMENU( menuStr[4], &menuAudio ),
     DEF_OPT_BUTTON ( menuStr[5], optmenu_act_exit ),
     // NOTE: always keep cheats the last option here because of the half-assed way I toggle them
-    DEF_OPT_SUBMENU( menuStr[6], &menuArchipelago )
+    DEF_OPT_SUBMENU( menuStr[7], &menuArchipelago )
 };
 
 static struct SubMenu menuMain = DEF_SUBMENU( menuStr[0], optsMain );

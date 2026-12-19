@@ -53,6 +53,7 @@ extern "C" {
 #define SM64AP_ID_TTC_CLOCKSPEED (SM64AP_ABILITY_OFFSET+20)
 #define SM64AP_ID_WDW_WATERLEVEL (SM64AP_ABILITY_OFFSET+21)
 #define SM64AP_ID_THI_PIPES (SM64AP_ABILITY_OFFSET+22)
+#define SM64AP_ID_BURN_RUN_UPHILL (SM64AP_ABILITY_OFFSET+22)
 
 
 #define SM64AP_ID_PROGJUMP (SM64AP_ABILITY_OFFSET+30)
@@ -118,6 +119,7 @@ struct OptionsList {
     u32         TTCClockSpeed;
     u32         WDWWaterLevel;
     u32         THIPipes;
+    u32         BurnRunUphill;
 };
 
 extern struct OptionsList ArchiOptions;
@@ -175,6 +177,7 @@ AP_EXTERN_C bool SM64AP_CanMovePlatforms();
 AP_EXTERN_C bool SM64AP_CanChangeTTCClockSpeed();
 AP_EXTERN_C bool SM64AP_CanChangeWDWWaterLevel();
 AP_EXTERN_C bool SM64AP_CanUseTHIPipes();
+AP_EXTERN_C bool SM64AP_CanBurnRunUphill();
 AP_EXTERN_C float SM64AP_GetSlopeSlipperiness();
 AP_EXTERN_C u32 SM64AP_GetTraction();
 

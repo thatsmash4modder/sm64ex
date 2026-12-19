@@ -322,7 +322,7 @@ void apply_slope_accel(struct MarioState *m) {
             m->forwardVel -= slopeAccel * steepness;
         }
 
-        if (m->action == ACT_BURNING_GROUND) {
+        if (m->action == ACT_BURNING_GROUND & !SM64AP_CanBurnRunUphill()) {
             if (floorDYaw > 0x0100 || floorDYaw < -0x0100) {
                 m->faceAngle[1] += floorDYaw / 10;
             }

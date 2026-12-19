@@ -838,6 +838,10 @@ bool SM64AP_CanUseTHIPipes() {
     return SM64AP_CheckOptionsForce(ArchiOptions.THIPipes, sm64_have_abilities[SM64AP_ID_THI_PIPES - SM64AP_ABILITY_OFFSET]);
 }
 
+bool SM64AP_CanBurnRunUphill() {
+    return SM64AP_CheckOptionsForce(ArchiOptions.BurnRunUphill, sm64_have_abilities[SM64AP_ID_BURN_RUN_UPHILL - SM64AP_ABILITY_OFFSET]);
+}
+
 
 void SM64AP_PrintNext() {
     if (AP_GetConnectionStatus() == AP_ConnectionStatus::Disconnected) {
