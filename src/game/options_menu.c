@@ -141,6 +141,8 @@ static const u8 optsArchipelagoOptionsStr[][64] = {
     { TEXT_OPT_ARCHI_TTC },
     { TEXT_OPT_ARCHI_WDW },
     { TEXT_OPT_ARCHI_THI },
+    { TEXT_OPT_ARCHI_SS },
+    { TEXT_OPT_ARCHI_PT },
 };
 
 static const u8 bindStr[][32] = {
@@ -359,7 +361,8 @@ static struct Option optsArchipelago[] = {
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[19], &ArchiOptions.Coins, archipelagoOptions ),
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[20], &ArchiOptions.Swim, archipelagoOptions ),
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[21], &ArchiOptions.MovingPlats, archipelagoOptions ),
-    DEF_OPT_SCROLL( optsArchipelagoOptionsStr[21], &ArchiOptions.SlopeSlipperiness, 0, 100, 1 ),
+    DEF_OPT_SCROLL( optsArchipelagoOptionsStr[25], &ArchiOptions.SlopeSlipperiness, 0, 100, 1 ),
+    DEF_OPT_CHOICE( optsArchipelagoOptionsStr[26], &ArchiOptions.ProgTraction, archipelagoProgOptions ),
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[22], &ArchiOptions.TTCClockSpeed, archipelagoOptions ),
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[23], &ArchiOptions.WDWWaterLevel, archipelagoOptions ),
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[24], &ArchiOptions.THIPipes, archipelagoOptions ),
