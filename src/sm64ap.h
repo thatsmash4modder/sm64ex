@@ -57,6 +57,8 @@ extern "C" {
 
 #define SM64AP_ID_PROGJUMP (SM64AP_ABILITY_OFFSET+30)
 #define SM64AP_ID_PROGSLOPE (SM64AP_ABILITY_OFFSET+31)
+#define SM64AP_ID_PROGTRACTION (SM64AP_ABILITY_OFFSET+32)
+
 
 #define SM64AP_ID_CANNONUNLOCK(x) (SM64AP_ID_OFFSET+230+x)
 #define SM64AP_ID_PAINTINGUNLOCK(x) (SM64AP_ID_OFFSET+260+x)
@@ -112,6 +114,7 @@ struct OptionsList {
     u32         Swim;
     u32         MovingPlats;
     u32         SlopeSlipperiness;
+    u32         ProgTraction;
     u32         TTCClockSpeed;
     u32         WDWWaterLevel;
     u32         THIPipes;
@@ -173,6 +176,7 @@ AP_EXTERN_C bool SM64AP_CanChangeTTCClockSpeed();
 AP_EXTERN_C bool SM64AP_CanChangeWDWWaterLevel();
 AP_EXTERN_C bool SM64AP_CanUseTHIPipes();
 AP_EXTERN_C float SM64AP_GetSlopeSlipperiness();
+AP_EXTERN_C u32 SM64AP_GetTraction();
 
 AP_EXTERN_C bool SM64AP_CheckSpecifiedJump(u32 action);
 AP_EXTERN_C bool SM64AP_CanGenericJump();

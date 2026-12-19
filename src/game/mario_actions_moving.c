@@ -476,6 +476,10 @@ void update_walking_speed(struct MarioState *m) {
 }
 
 s32 should_begin_sliding(struct MarioState *m) {
+    if (m->floor->normal.y < SM64AP_GetSlopeSlipperiness()) {
+        return TRUE;
+    }
+
     if (m->input & INPUT_ABOVE_SLIDE) {
         s32 slideLevel = (m->area->terrainType & TERRAIN_MASK) == TERRAIN_SLIDE;
         s32 movingBackward = m->forwardVel <= -1.0f;

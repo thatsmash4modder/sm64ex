@@ -411,14 +411,27 @@ s32 mario_get_floor_class(struct MarioState *m) {
             case SURFACE_NOT_SLIPPERY:
             case SURFACE_HARD_NOT_SLIPPERY:
             case SURFACE_SWITCH:
-                floorClass = SURFACE_CLASS_NOT_SLIPPERY;
+                switch (SM64AP_GetTraction()) {
+                    case 0:
+                        floorClass = SURFACE_CLASS_VERY_SLIPPERY;
+                        break;
+                    case 1:
+                        floorClass = SURFACE_CLASS_SLIPPERY;
+                        break;
+                    default:
+                        floorClass = SURFACE_CLASS_NOT_SLIPPERY;
+                }
                 break;
 
             case SURFACE_SLIPPERY:
             case SURFACE_NOISE_SLIPPERY:
             case SURFACE_HARD_SLIPPERY:
             case SURFACE_NO_CAM_COL_SLIPPERY:
-                floorClass = SURFACE_CLASS_SLIPPERY;
+                if (SM64AP_GetTraction() == 0) {
+                    floorClass = SURFACE_CLASS_VERY_SLIPPERY;
+                } else {
+                    floorClass = SURFACE_CLASS_SLIPPERY;
+                }
                 break;
 
             case SURFACE_VERY_SLIPPERY:
@@ -430,10 +443,6 @@ s32 mario_get_floor_class(struct MarioState *m) {
             case SURFACE_NO_CAM_COL_VERY_SLIPPERY:
                 floorClass = SURFACE_CLASS_VERY_SLIPPERY;
                 break;
-        }
-
-        if (m->floor->normal.y < SM64AP_GetSlopeSlipperiness()) {
-            floorClass = SURFACE_CLASS_VERY_SLIPPERY;
         }
     }
 
