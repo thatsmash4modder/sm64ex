@@ -62,6 +62,7 @@ std::queue<int64_t> delayed_queue;
 std::string playerName = "You";
 
 std::map<int,int> map_entrances;
+std::map<int,int> map_skyboxes;
 std::set<int> course_dest_supported;
 
 std::map<int,int> map_boxid_locid;
@@ -298,6 +299,14 @@ int SM64AP_EntranceToTTC() {
         }
     }
     return -1; // Error Cond
+}
+
+int SM64AP_GetSkybox(int areaId) {
+    if (map_skyboxes.count(areaId) == 0) {
+        return 0;
+    }
+
+    return map_skyboxes[areaId];
 }
 
 void SM64AP_SetClockToTTCAction(int* action) {
