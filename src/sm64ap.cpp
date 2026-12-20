@@ -277,7 +277,7 @@ void SM64AP_RedirectWarp(s16* curLevel, s16* destLevel, s8* curArea, s16* destAr
         return;
     }
 
-    if ((*curLevel == LEVEL_THI) && (*destLevel == LEVEL_THI) && !SM64AP_CanUseTHIPipes()) {
+    if ((*curLevel == LEVEL_THI) && (*destLevel == LEVEL_THI) && ((*curArea == 0x01 && *destArea == 0x02) || (*curArea == 0x02 && *destArea == 0x01)) && !SM64AP_CanUseTHIPipes()) {
         *destArea = *curArea;
     }
 
