@@ -63,7 +63,7 @@ Gfx *geo_skybox_main(s32 callContext, struct GraphNode *node, UNUSED Mat4 *mtx) 
     Gfx *gfx = NULL;
     struct GraphNodeBackground *backgroundNode = (struct GraphNodeBackground *) node;
 
-    backgroundNode->background = SM64AP_GetSkybox(41);
+    backgroundNode->background = SM64AP_GetSkybox(gCurrLevelNum*10 + gCurrentArea->index);
 
     if (callContext == GEO_CONTEXT_AREA_LOAD) {
         backgroundNode->unused = 0;
