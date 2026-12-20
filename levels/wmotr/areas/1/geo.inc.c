@@ -6,7 +6,7 @@ const GeoLayout wmotr_geo_0001F0[] = {
       GEO_OPEN_NODE(),
          GEO_NODE_ORTHO(100),
          GEO_OPEN_NODE(),
-            GEO_BACKGROUND(BACKGROUND_BELOW_CLOUDS, geo_skybox_main),
+            GEO_BACKGROUND(311, geo_skybox_main),
          GEO_CLOSE_NODE(),
       GEO_CLOSE_NODE(),
       GEO_ZBUFFER(1),

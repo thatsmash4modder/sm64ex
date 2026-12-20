@@ -6,7 +6,7 @@ const GeoLayout castle_grounds_geo_00073C[] = {
       GEO_OPEN_NODE(),
          GEO_NODE_ORTHO(100),
          GEO_OPEN_NODE(),
-            GEO_BACKGROUND(BACKGROUND_OCEAN_SKY, geo_skybox_main),
+            GEO_BACKGROUND(161, geo_skybox_main),
          GEO_CLOSE_NODE(),
       GEO_CLOSE_NODE(),
       GEO_ZBUFFER(1),
