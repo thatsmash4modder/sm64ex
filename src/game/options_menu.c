@@ -368,6 +368,8 @@ static struct Option optsArchipelago[] = {
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[22], &ArchiOptions.TTCClockSpeed, archipelagoOptions ),
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[23], &ArchiOptions.WDWWaterLevel, archipelagoOptions ),
     DEF_OPT_CHOICE( optsArchipelagoOptionsStr[24], &ArchiOptions.THIPipes, archipelagoOptions ),
+    DEF_OPT_SCROLL( optsArchipelagoOptionsStr[25], &ArchiOptions.Debug1, 0, 500, 1 ),
+    DEF_OPT_SCROLL( optsArchipelagoOptionsStr[25], &ArchiOptions.Debug2, 0, 500, 1 ),
 };
 
 /* submenu definitions */

@@ -120,6 +120,8 @@ struct OptionsList {
     u32         WDWWaterLevel;
     u32         THIPipes;
     u32         BurnRunUphill;
+    u32         Debug1;
+    u32         Debug2;
 };
 
 extern struct OptionsList ArchiOptions;
