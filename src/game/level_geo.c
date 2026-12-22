@@ -63,9 +63,9 @@ Gfx *geo_skybox_main(s32 callContext, struct GraphNode *node, UNUSED Mat4 *mtx) 
     Gfx *gfx = NULL;
     struct GraphNodeBackground *backgroundNode = (struct GraphNodeBackground *) node;
 
-    ArchiOptions.Debug1 = backgroundNode->background;
+    ArchiOptions.Debug1 = 41;
 
-    backgroundNode->background = SM64AP_GetSkybox(backgroundNode->background);
+    backgroundNode->background = SM64AP_GetSkybox(41);
 
     ArchiOptions.Debug2 = backgroundNode->background;
 
