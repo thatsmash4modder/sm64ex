@@ -302,6 +302,10 @@ int SM64AP_EntranceToTTC() {
 }
 
 int SM64AP_GetSkybox(int areaId) {
+    if (areaId < 10) {
+        return areaId;
+    }
+    
     if (map_skyboxes.count(areaId) == 0) {
         return 0;
     }
